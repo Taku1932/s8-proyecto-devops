@@ -217,3 +217,14 @@ por Docker Compose, sin eliminar el código fuente del proyecto.
 - Año: 2026.
 - Proyecto: AgendaTurnos.
 - Versión: 1.0.0.
+
+## 14. Estrategia de control de cambios
+
+Los cambios del proyecto se pueden desarrollar en ramas
+secundarias y validar mediante pull requests antes de su
+incorporación a la rama principal.
+
+El pipeline ejecuta los procesos de build y test para
+comprobar la calidad técnica de los cambios, mientras
+que el despliegue se reserva para los eventos push
+sobre la rama main.
