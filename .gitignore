@@ -1,0 +1,25 @@
+
+# Variables de entorno y configuraciones privadas
+.env
+.env.*
+!.env.example
+
+# Archivos de Visual Studio
+.vs/
+*.user
+*.suo
+
+# Archivos temporales
+*.tmp
+*.log
+*.bak
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Archivos comprimidos
+*.zip
+*.rar
+*.7z

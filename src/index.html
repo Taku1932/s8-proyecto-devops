@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgendaTurnos - Portal de información y solicitud de horas médicas">
+    <title>AgendaTurnos | Atención médica</title>
+    <link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="brand">
+                <span class="brand-icon">+</span>
+                <div>
+                    <strong>AgendaTurnos</strong>
+                    <small>Red de atención ambulatoria</small>
+                </div>
+            </a>
+
+            <nav aria-label="Menú principal">
+                <a href="#inicio">Inicio</a>
+                <a href="#especialidades">Especialidades</a>
+                <a href="#horarios">Horarios</a>
+                <a href="#solicitud" class="nav-button">Solicitar hora</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Presentación del portal -->
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+                    <span class="eyebrow">TU SALUD, NUESTRA PRIORIDAD</span>
+
+                    <h1>Tu próxima atención médica, en un solo lugar.</h1>
+
+                    <p>
+                        Consulta nuestras especialidades, revisa los horarios
+                        disponibles y conoce nuestro sistema de solicitud
+                        de horas médicas.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#solicitud" class="button primary">
+                            Solicitar hora
+                        </a>
+
+                        <a href="#especialidades" class="button secondary">
+                            Ver especialidades
+                        </a>
+                    </div>
+
+                    <span class="demo-label">
+                        Portal demostrativo · Entorno de desarrollo
+                    </span>
+                </div>
+
+                <aside class="status-card">
+                    <span class="card-label">ESTADO DEL SERVICIO</span>
+
+                    <div class="service-status">
+                        <span class="status-dot"></span>
+                        <strong>Portal disponible</strong>
+                    </div>
+
+                    <p>
+                        Servicio web de información y atención ambulatoria.
+                    </p>
+
+                    <hr>
+
+                    <div class="status-detail">
+                        <span>Entorno</span>
+                        <strong>Desarrollo</strong>
+                    </div>
+
+                    <div class="status-detail">
+                        <span>Servidor web</span>
+                        <strong>Nginx</strong>
+                    </div>
+
+                    <div class="status-detail">
+                        <span>Versión</span>
+                        <strong>1.0.0</strong>
+                    </div>
+
+                    <a href="verificacion.html" class="status-link">
+                        Verificar disponibilidad del servicio →
+                    </a>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- Indicadores informativos -->
+        <section class="summary">
+            <div class="container summary-grid">
+
+                <div class="summary-item">
+                    <strong>4</strong>
+                    <span>Especialidades médicas</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong>8</strong>
+                    <span>Horarios disponibles simulados</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong>Lun - Vie</strong>
+                    <span>Días de atención</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong>24/7</strong>
+                    <span>Consulta del portal</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Especialidades médicas -->
+        <section class="section container" id="especialidades">
+
+            <div class="section-heading">
+                <span class="eyebrow">NUESTROS SERVICIOS</span>
+                <h2>Especialidades médicas</h2>
+                <p>Conoce las áreas de atención disponibles.</p>
+            </div>
+
+            <div class="specialties-grid">
+
+                <article class="specialty-card">
+                    <div class="specialty-icon">MG</div>
+                    <h3>Medicina general</h3>
+                    <p>
+                        Evaluación integral, controles preventivos
+                        y orientación médica general.
+                    </p>
+                    <a href="#solicitud">Consultar atención →</a>
+                </article>
+
+                <article class="specialty-card">
+                    <div class="specialty-icon">PE</div>
+                    <h3>Pediatría</h3>
+                    <p>
+                        Atención médica y seguimiento del desarrollo
+                        de niños y adolescentes.
+                    </p>
+                    <a href="#solicitud">Consultar atención →</a>
+                </article>
+
+                <article class="specialty-card">
+                    <div class="specialty-icon">CA</div>
+                    <h3>Cardiología</h3>
+                    <p>
+                        Evaluación cardiovascular y controles
+                        especializados del corazón.
+                    </p>
+                    <a href="#solicitud">Consultar atención →</a>
+                </article>
+
+                <article class="specialty-card">
+                    <div class="specialty-icon">DE</div>
+                    <h3>Dermatología</h3>
+                    <p>
+                        Evaluación y orientación para el cuidado
+                        de la piel.
+                    </p>
+                    <a href="#solicitud">Consultar atención →</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Disponibilidad simulada -->
+        <section class="section schedule-section" id="horarios">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">PLANIFICA TU ATENCIÓN</span>
+                    <h2>Horarios disponibles</h2>
+                    <p>
+                        Disponibilidad referencial con fines académicos.
+                    </p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Día</th>
+                                <th>Horarios</th>
+                                <th>Disponibilidad</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Medicina general</td>
+                                <td>Lunes</td>
+                                <td>09:00 / 10:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Pediatría</td>
+                                <td>Martes</td>
+                                <td>11:00 / 12:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Cardiología</td>
+                                <td>Miércoles</td>
+                                <td>14:00 / 15:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Dermatología</td>
+                                <td>Viernes</td>
+                                <td>09:30 / 11:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Formulario demostrativo no funcional -->
+        <section class="section container" id="solicitud">
+
+            <div class="appointment-grid">
+
+                <div class="appointment-info">
+                    <span class="eyebrow">ATENCIÓN AMBULATORIA</span>
+
+                    <h2>Solicita tu próxima hora médica</h2>
+
+                    <p>
+                        Selecciona una especialidad y un horario
+                        referencial mediante nuestro formulario
+                        demostrativo.
+                    </p>
+
+                    <div class="info-box">
+                        <strong>Horario de atención</strong>
+                        <p>Lunes a viernes</p>
+                        <p>08:00 a 18:00 horas</p>
+                    </div>
+
+                    <div class="notice">
+                        Este portal corresponde a un proyecto académico.
+                        No realiza reservas reales ni almacena información
+                        de pacientes.
+                    </div>
+                </div>
+
+                <form class="appointment-form">
+
+                    <h3>Solicitud de hora</h3>
+                    <p>Formulario de demostración</p>
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre"
+                               placeholder="Paciente de ejemplo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo"
+                               placeholder="paciente@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="especialidad">Especialidad</label>
+                        <select id="especialidad">
+                            <option value="">Seleccionar especialidad</option>
+                            <option>Medicina general</option>
+                            <option>Pediatría</option>
+                            <option>Cardiología</option>
+                            <option>Dermatología</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hora">Hora referencial</label>
+                            <select id="hora">
+                                <option value="">Seleccionar</option>
+                                <option>09:00</option>
+                                <option>09:30</option>
+                                <option>10:30</option>
+                                <option>11:00</option>
+                                <option>11:30</option>
+                                <option>12:30</option>
+                                <option>14:00</option>
+                                <option>15:30</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="button primary full-width">
+                        Solicitar hora (demostración)
+                    </button>
+
+                    <small class="form-note">
+                        No ingreses información personal real.
+                        El formulario no envía ni almacena datos.
+                    </small>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+
+            <div>
+                <strong>AgendaTurnos</strong>
+                <p>Red de atención ambulatoria</p>
+            </div>
+
+            <div>
+                <p>Proyecto académico DevOps — IACC</p>
+                <p>Semana 8 · Entorno simulado · 2026</p>
+            </div>
+
+            <div>
+                <a href="verificacion.html">Estado del servicio</a>
+                <p>Versión 1.0.0</p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

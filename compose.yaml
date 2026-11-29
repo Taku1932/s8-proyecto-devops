@@ -1,0 +1,47 @@
+
+services:
+
+  # Servicio web AgendaTurnos
+  agendaturnos:
+
+    # Construcción de la imagen desde el Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Nombre y versión de la imagen
+    image: agendaturnos:1.0.0
+
+    # Nombre del contenedor
+    container_name: agendaturnos-web
+
+    # Publicación del puerto local
+    ports:
+      - "8080:80"
+
+    # Política de reinicio
+    restart: unless-stopped
+
+    # Verificación automática de disponibilidad
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/verificacion.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # Configuración de registros del contenedor
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Red interna del proyecto
+    networks:
+      - agendaturnos-network
+
+# Definición de la red
+networks:
+  agendaturnos-network:
+    driver: bridge

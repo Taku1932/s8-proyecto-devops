@@ -1,0 +1,147 @@
+
+name: CI/CD AgendaTurnos
+
+# Disparadores del pipeline
+on:
+  push:
+  pull_request:
+
+# Permisos minimos necesarios
+permissions:
+  contents: read
+
+jobs:
+
+  # JOB 1: Construccion de la imagen Docker
+  build:
+    name: Build - Construccion de imagen
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v4
+
+      - name: Validar configuracion Docker Compose
+        run: docker compose config
+
+      - name: Construir imagen Docker
+        run: docker compose build
+
+      - name: Verificar imagen construida
+        run: docker image inspect agendaturnos:1.0.0
+
+      # Guardar la imagen para los siguientes jobs
+      - name: Exportar imagen Docker
+        run: docker save agendaturnos:1.0.0 -o agendaturnos.tar
+
+      - name: Publicar artefacto de construccion
+        uses: actions/upload-artifact@v4
+        with:
+          name: agendaturnos-image
+          path: agendaturnos.tar
+          retention-days: 7
+
+  # JOB 2: Pruebas automatizadas del servicio
+  test:
+    name: Test - Validacion del servicio
+
+    # Solo se ejecuta si build finaliza correctamente
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v4
+
+      - name: Descargar imagen construida
+        uses: actions/download-artifact@v4
+        with:
+          name: agendaturnos-image
+
+      - name: Cargar imagen Docker
+        run: docker load -i agendaturnos.tar
+
+      - name: Iniciar servicio de pruebas
+        run: docker compose up -d --no-build --wait --wait-timeout 90
+
+      - name: Validar archivos del portal
+        run: |
+          docker exec agendaturnos-web test -s /usr/share/nginx/html/index.html
+          docker exec agendaturnos-web test -s /usr/share/nginx/html/styles.css
+          docker exec agendaturnos-web test -s /usr/share/nginx/html/verificacion.html
+
+      - name: Comprobar contenido de pagina principal
+        run: |
+          curl -fsS http://localhost:8080/ -o index-test.html
+          grep -q "AgendaTurnos" index-test.html
+          echo "Pagina principal validada correctamente"
+
+      - name: Comprobar hoja de estilos
+        run: |
+          curl -fsS http://localhost:8080/styles.css -o styles-test.css
+          grep -q ".hero-grid" styles-test.css
+          echo "Estilos CSS validados correctamente"
+
+      - name: Validar ruta de verificacion
+        run: |
+          curl -fsS http://localhost:8080/verificacion.html -o verification-test.html
+          grep -q "SERVICIO_OK" verification-test.html
+          echo "Ruta de verificacion validada correctamente"
+
+      - name: Consultar registros del servicio
+        if: always()
+        run: docker compose logs --no-color
+
+      # Limpieza incluso si una prueba falla
+      - name: Finalizar entorno de pruebas
+        if: always()
+        run: docker compose down
+
+  # JOB 3: Despliegue simulado y controlado
+  deploy:
+    name: Deploy - Despliegue controlado
+
+    # Requiere pruebas exitosas
+    needs: test
+
+    # Solo permite despliegues originados por push a main
+    if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v4
+
+      - name: Descargar imagen validada
+        uses: actions/download-artifact@v4
+        with:
+          name: agendaturnos-image
+
+      - name: Cargar imagen validada
+        run: docker load -i agendaturnos.tar
+
+      - name: Ejecutar despliegue con Docker Compose
+        run: docker compose up -d --no-build --wait --wait-timeout 90
+
+      - name: Comprobar estado del contenedor
+        run: docker compose ps
+
+      - name: Verificar disponibilidad del servicio
+        run: |
+          curl -fsSI http://localhost:8080/verificacion.html
+          curl -fsS http://localhost:8080/verificacion.html -o deploy-test.html
+          grep -q "SERVICIO_OK" deploy-test.html
+          echo "Despliegue controlado exitoso"
+
+      - name: Consultar logs del despliegue
+        if: always()
+        run: docker compose logs --no-color
+
+      # Finalizar limpiamente el entorno simulado
+      - name: Detener y eliminar contenedores
+        if: always()
+        run: docker compose down
